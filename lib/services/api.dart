@@ -2,14 +2,14 @@ import 'dart:convert';
 import 'dart:async';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../config/api_config.dart';
 
 class Api {
   // Edit this depending on environment:
   // - Android emulator: 10.0.2.2
   // - iOS simulator: localhost
   // - Physical device: your machine IP
-  // static const String API_BASE = "http://10.0.2.2:8080";
-  static const String API_BASE = "http://localhost:8080";
+  static final String API_BASE = ApiConfig.baseUrl;
   static const Duration TIMEOUT = Duration(seconds: 8);
 
   static String authHeader(String token) => 'Bearer $token';
